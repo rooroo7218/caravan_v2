@@ -1,12 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createServiceClient } from '@/lib/supabase/server'
-import { db, caravans, archives, posts, caravanMembers, profiles, caravanDays, prompts } from '@/lib/db'
-import { eq, and } from 'drizzle-orm'
-import { STORAGE_BUCKETS, THEMES } from '@/lib/constants'
-
-// This route is called by a scheduled job (Supabase Edge Function cron or Vercel cron)
-// after the final day of a Caravan ends (midnight of endsAt).
-// Authorization: bearer token checked against CRON_SECRET env var.
+import { createAdminClient } from '@/lib/supabase/server'
 
 export async function POST(request: Request) {
   const authHeader = request.headers.get('authorization')
@@ -15,56 +8,48 @@ export async function POST(request: Request) {
   }
 
   const { caravanId } = await request.json()
+  const service = createAdminClient()
 
-  const caravan = await db.query.caravans.findFirst({
-    where: and(
-      eq(caravans.id, caravanId),
-      eq(caravans.status, 'active')
-    ),
-  })
+  const { data: caravan } = await service
+    .from('caravans')
+    .select('*')
+    .eq('id', caravanId)
+    .eq('status', 'active')
+    .single()
 
   if (!caravan) {
     return NextResponse.json({ error: 'Caravan not found or not active' }, { status: 404 })
   }
 
-  // Check if archive already exists
-  const existing = await db.query.archives.findFirst({
-    where: eq(archives.caravanId, caravanId),
-  })
+  const { data: existing } = await service
+    .from('archives')
+    .select('*')
+    .eq('caravan_id', caravanId)
+    .single()
 
-  if (existing?.generatedAt) {
+  if (existing?.generated_at) {
     return NextResponse.json({ id: existing.id, cached: true })
   }
 
-  // Create archive record (placeholder while generating)
   let archive = existing
   if (!archive) {
-    const [created] = await db
-      .insert(archives)
-      .values({ caravanId, isPublic: true })
-      .returning()
+    const { data: created } = await service
+      .from('archives')
+      .insert({ caravan_id: caravanId, is_public: true })
+      .select()
+      .single()
     archive = created
   }
 
-  // Mark caravan as completed
-  await db
-    .update(caravans)
-    .set({ status: 'completed', archiveGeneratedAt: new Date() })
-    .where(eq(caravans.id, caravanId))
+  await service
+    .from('caravans')
+    .update({ status: 'completed', archive_generated_at: new Date().toISOString() })
+    .eq('id', caravanId)
 
-  // Mark archive as generated (image generation is async / best-effort)
-  await db
-    .update(archives)
-    .set({ generatedAt: new Date() })
-    .where(eq(archives.id, archive.id))
-
-  // TODO: Queue actual image generation with Sharp
-  // For now the archive page renders from DB data directly
-  // When image generation is ready:
-  //   1. Fetch all post photos from Supabase Storage
-  //   2. Composite them into a scrapbook PNG using Sharp
-  //   3. Upload to STORAGE_BUCKETS.archives
-  //   4. Update archive.imageUrl + archive.imagePath
+  await service
+    .from('archives')
+    .update({ generated_at: new Date().toISOString() })
+    .eq('id', archive.id)
 
   return NextResponse.json({
     id: archive.id,

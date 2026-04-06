@@ -4,8 +4,8 @@ import * as schema from './schema'
 
 const connectionString = process.env.DATABASE_URL!
 
-// Disable prefetch for Supabase connection pooling (transaction mode)
-const client = postgres(connectionString, { prepare: false })
+// Disable prefetch for Supabase transaction-mode pooler; require SSL
+const client = postgres(connectionString, { prepare: false, ssl: 'require' })
 
 export const db = drizzle(client, { schema })
 

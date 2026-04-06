@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="grass" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#5aaa2a"/>
+      <rect x="0" y="0" width="4" height="4" fill="#52a022" opacity="0.5"/>
+      <rect x="4" y="4" width="4" height="4" fill="#62b832" opacity="0.4"/>
+    </pattern>
+    <pattern id="sand" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#d4b870"/>
+      <rect x="0" y="0" width="3" height="3" fill="#c8a860" opacity="0.4"/>
+    </pattern>
+    <pattern id="water" x="0" y="0" width="16" height="8" patternUnits="userSpaceOnUse">
+      <rect width="16" height="8" fill="#2060b0"/>
+      <rect x="2" y="2" width="8" height="2" fill="#3878c8" opacity="0.6"/>
+      <rect x="10" y="5" width="4" height="2" fill="#3878c8" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Ocean -->
+  <rect width="360" height="520" fill="url(#water)"/>
+  <!-- Ocean waves -->
+  <rect x="20" y="30"  width="12" height="3" fill="#4890d8" opacity="0.5"/>
+  <rect x="300" y="80" width="10" height="3" fill="#4890d8" opacity="0.5"/>
+  <rect x="10" y="400" width="14" height="3" fill="#4890d8" opacity="0.5"/>
+  <rect x="320" y="350" width="10" height="3" fill="#4890d8" opacity="0.5"/>
+  <rect x="50" y="480" width="12" height="3" fill="#4890d8" opacity="0.5"/>
+  <rect x="280" y="460" width="10" height="3" fill="#4890d8" opacity="0.5"/>
+
+  <!-- Land cliff shadow (offset land in dark brown) -->
+  <path d="M55,505 L295,505 L340,480 L350,420 L340,340 L330,260 L350,180 L340,100 L310,50 L260,30 L200,25 L140,30 L90,50 L55,90 L30,160 L20,240 L30,330 L20,420 L40,480 Z" fill="#6b4a20" transform="translate(6,8)"/>
+
+  <!-- Land base -->
+  <path d="M55,505 L295,505 L340,480 L350,420 L340,340 L330,260 L350,180 L340,100 L310,50 L260,30 L200,25 L140,30 L90,50 L55,90 L30,160 L20,240 L30,330 L20,420 L40,480 Z" fill="url(#grass)"/>
+
+  <!-- Land edge highlight (lighter green) -->
+  <path d="M55,505 L295,505 L340,480 L350,420 L340,340 L330,260 L350,180 L340,100 L310,50 L260,30 L200,25 L140,30 L90,50 L55,90 L30,160 L20,240 L30,330 L20,420 L40,480 Z" fill="none" stroke="#72c038" stroke-width="3"/>
+
+  <!-- Cliff face (brown strip along bottom of land) -->
+  <path d="M55,505 L295,505 L340,480 L350,420" fill="none" stroke="#8b5a28" stroke-width="6"/>
+  <path d="M20,420 L40,480 L55,505" fill="none" stroke="#8b5a28" stroke-width="6"/>
+
+  <!-- Sandy path winding through -->
+  <path d="M180,490 C160,460 140,440 130,400 C120,360 150,330 160,290 C170,250 140,220 150,180 C160,140 190,120 200,80" fill="none" stroke="url(#sand)" stroke-width="14" stroke-linecap="square"/>
+  <!-- Path edge lines -->
+  <path d="M180,490 C160,460 140,440 130,400 C120,360 150,330 160,290 C170,250 140,220 150,180 C160,140 190,120 200,80" fill="none" stroke="#c0a050" stroke-width="14" stroke-linecap="square" opacity="0.8"/>
+  <path d="M180,490 C160,460 140,440 130,400 C120,360 150,330 160,290 C170,250 140,220 150,180 C160,140 190,120 200,80" fill="none" stroke="#e8d090" stroke-width="10" stroke-linecap="square"/>
+
+  <!-- Trees - dense clusters -->
+  <!-- Top left cluster -->
+  <g transform="translate(45,120)"><rect x="5" y="10" width="6" height="8" fill="#7a5030"/><rect x="2" y="6" width="12" height="5" fill="#2a7018"/><rect x="3" y="2" width="10" height="5" fill="#3a8028"/><rect x="5" y="0" width="6" height="3" fill="#4a9038"/></g>
+  <g transform="translate(65,105)"><rect x="4" y="8" width="5" height="7" fill="#7a5030"/><rect x="1" y="4" width="11" height="5" fill="#228014"/><rect x="2" y="1" width="9" height="4" fill="#329024"/><rect x="4" y="0" width="5" height="2" fill="#42a034"/></g>
+  <g transform="translate(42,145)"><rect x="4" y="8" width="5" height="7" fill="#7a5030"/><rect x="1" y="4" width="11" height="5" fill="#2a7018"/><rect x="2" y="1" width="9" height="4" fill="#3a8028"/><rect x="4" y="0" width="5" height="2" fill="#4a9038"/></g>
+
+  <!-- Right side tree cluster -->
+  <g transform="translate(285,140)"><rect x="5" y="10" width="6" height="8" fill="#7a5030"/><rect x="2" y="6" width="12" height="5" fill="#2a7018"/><rect x="3" y="2" width="10" height="5" fill="#3a8028"/><rect x="5" y="0" width="6" height="3" fill="#4a9038"/></g>
+  <g transform="translate(305,125)"><rect x="4" y="8" width="5" height="7" fill="#7a5030"/><rect x="1" y="4" width="11" height="5" fill="#228014"/><rect x="2" y="1" width="9" height="4" fill="#329024"/></g>
+  <g transform="translate(290,165)"><rect x="4" y="8" width="5" height="7" fill="#7a5030"/><rect x="1" y="4" width="11" height="5" fill="#2a7018"/><rect x="2" y="1" width="9" height="4" fill="#3a8028"/></g>
+
+  <!-- Middle trees scattered -->
+  <g transform="translate(55,280)"><rect x="5" y="10" width="6" height="8" fill="#7a5030"/><rect x="2" y="6" width="12" height="5" fill="#2a7018"/><rect x="3" y="2" width="10" height="5" fill="#3a8028"/><rect x="5" y="0" width="6" height="3" fill="#4a9038"/></g>
+  <g transform="translate(280,300)"><rect x="5" y="10" width="6" height="8" fill="#7a5030"/><rect x="2" y="6" width="12" height="5" fill="#2a7018"/><rect x="3" y="2" width="10" height="5" fill="#3a8028"/><rect x="5" y="0" width="6" height="3" fill="#4a9038"/></g>
+  <g transform="translate(260,340)"><rect x="4" y="8" width="5" height="7" fill="#7a5030"/><rect x="1" y="4" width="11" height="5" fill="#228014"/><rect x="2" y="1" width="9" height="4" fill="#329024"/></g>
+  <g transform="translate(75,380)"><rect x="4" y="8" width="5" height="7" fill="#7a5030"/><rect x="1" y="4" width="11" height="5" fill="#2a7018"/><rect x="2" y="1" width="9" height="4" fill="#3a8028"/></g>
+
+  <!-- Bushes (round green) -->
+  <ellipse cx="100" cy="200" rx="10" ry="8" fill="#3a8830"/>
+  <ellipse cx="114" cy="202" rx="8" ry="7" fill="#4a9840"/>
+  <ellipse cx="240" cy="380" rx="10" ry="8" fill="#3a8830"/>
+  <ellipse cx="255" cy="382" rx="8" ry="7" fill="#4a9840"/>
+  <ellipse cx="110" cy="380" rx="9" ry="7" fill="#3a8830"/>
+  <ellipse cx="300" cy="240" rx="10" ry="8" fill="#3a8830"/>
+
+  <!-- Farmhouse -->
+  <rect x="58" y="68" width="28" height="20" fill="#f0d8b0"/>
+  <rect x="55" y="58" width="34" height="12" fill="#c07050"/>
+  <rect x="60" y="62" width="24" height="8" fill="#b06040"/>
+  <rect x="70" y="76" width="7" height="12" fill="#8a6040"/>
+  <rect x="60" y="70" width="7" height="7" fill="#90c0d8"/>
+  <rect x="79" y="70" width="7" height="7" fill="#90c0d8"/>
+  <!-- chimney -->
+  <rect x="80" y="52" width="5" height="8" fill="#b06040"/>
+
+  <!-- Second farmhouse -->
+  <rect x="275" y="220" width="25" height="18" fill="#e8d0a8"/>
+  <rect x="272" y="211" width="31" height="10" fill="#b86848"/>
+  <rect x="276" y="215" width="21" height="7" fill="#a85838"/>
+  <rect x="283" y="226" width="6" height="12" fill="#8a6040"/>
+  <rect x="276" y="222" width="6" height="6" fill="#90c0d8"/>
+
+  <!-- Lake -->
+  <ellipse cx="220" cy="300" rx="30" ry="18" fill="#2060b0"/>
+  <ellipse cx="218" cy="298" rx="26" ry="14" fill="#3070c0"/>
+  <rect x="208" y="294" width="15" height="3" fill="#80b8e0" opacity="0.7"/>
+  <!-- lily pads -->
+  <ellipse cx="230" cy="308" rx="6" ry="4" fill="#2a6820"/>
+  <ellipse cx="210" cy="302" rx="5" ry="3" fill="#2a6820"/>
+
+  <!-- Small pond -->
+  <ellipse cx="80" cy="440" rx="22" ry="13" fill="#2060b0"/>
+  <ellipse cx="78" cy="438" rx="18" ry="10" fill="#3070c0"/>
+  <rect x="70" y="434" width="10" height="2" fill="#80b8e0" opacity="0.7"/>
+
+  <!-- Rocks -->
+  <rect x="200" y="210" width="14" height="8" fill="#9a9080" rx="2"/>
+  <rect x="202" y="207" width="10" height="4" fill="#b0a898" rx="1"/>
+  <rect x="320" y="380" width="12" height="7" fill="#9a9080" rx="2"/>
+  <rect x="322" y="377" width="8" height="4" fill="#b0a898" rx="1"/>
+  <rect x="50" y="340" width="10" height="6" fill="#9a9080" rx="2"/>
+
+  <!-- Sunflowers -->
+  <rect x="240" y="132" width="2" height="10" fill="#5a8a20"/>
+  <rect x="236" y="126" width="10" height="8" fill="#f8c000"/>
+  <rect x="238" y="128" width="6" height="4" fill="#e8a000"/>
+  <rect x="255" y="138" width="2" height="8" fill="#5a8a20"/>
+  <rect x="251" y="133" width="10" height="7" fill="#f8c000"/>
+
+  <!-- Windmill -->
+  <rect x="310" y="390" width="8" height="30" fill="#c8a870"/>
+  <rect x="306" y="388" width="16" height="5" fill="#b89860"/>
+  <line x1="314" y1="393" x2="314" y2="375" stroke="#a08850" stroke-width="2"/>
+  <line x1="314" y1="393" x2="330" y2="393" stroke="#a08850" stroke-width="2"/>
+  <line x1="314" y1="393" x2="314" y2="411" stroke="#a08850" stroke-width="2"/>
+  <line x1="314" y1="393" x2="298" y2="393" stroke="#a08850" stroke-width="2"/>
+
+  <!-- Title -->
+  <rect x="110" y="14" width="140" height="16" fill="#2a5a10" opacity="0.8" rx="2"/>
+  <text x="180" y="26" text-anchor="middle" font-size="9" fill="#f0f0d0" font-weight="bold" letter-spacing="1" font-family="monospace">OPEN ROAD</text>
+</svg>

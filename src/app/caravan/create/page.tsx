@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { THEMES, DURATIONS, DEFAULT_DURATION, MIN_CREW, MAX_CREW, GENERATED_NAMES } from '@/lib/constants'
 import { createClient } from '@/lib/supabase/client'
@@ -11,7 +11,10 @@ export default function CreateCaravanPage() {
   const router = useRouter()
   const supabase = createClient()
 
-  const [name, setName] = useState(() => GENERATED_NAMES[Math.floor(Math.random() * GENERATED_NAMES.length)])
+  const [name, setName] = useState('')
+  useEffect(() => {
+    setName(GENERATED_NAMES[Math.floor(Math.random() * GENERATED_NAMES.length)])
+  }, [])
   const [theme, setTheme] = useState<Theme>('open_road')
   const [duration, setDuration] = useState<number>(DEFAULT_DURATION)
   const [startDate, setStartDate] = useState<'today' | string>('today')
@@ -47,25 +50,30 @@ export default function CreateCaravanPage() {
       return
     }
 
-    const res = await fetch('/api/caravans', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name,
-        theme,
-        durationDays: duration,
-        startDate,
-        inviteEmails: validInvites,
-      }),
-    })
+    try {
+      const res = await fetch('/api/caravans', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          theme,
+          durationDays: duration,
+          startDate,
+          inviteEmails: validInvites,
+        }),
+      })
 
-    const data = await res.json()
-    if (!res.ok) {
-      setError(data.error || 'Failed to create Caravan')
-    } else {
-      router.push(`/caravan/${data.id}`)
+      const data = await res.json()
+      if (!res.ok) {
+        setError(data.error || `Failed to create Caravan (${res.status})`)
+        setLoading(false)
+      } else {
+        router.push('/home')
+      }
+    } catch (err) {
+      setError(`Network error: ${String(err)}`)
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   const themeData = THEMES[theme]
@@ -246,7 +254,7 @@ export default function CreateCaravanPage() {
         <div className="bg-white rounded-xl border border-[#e0d8cc] p-4">
           <div className="text-xs font-semibold text-[#9a8870] uppercase tracking-wide mb-2">Summary</div>
           <div className="text-sm text-[#2a2118] space-y-1">
-            <div><span className="text-[#9a8870]">Name:</span> {name}</div>
+            <div suppressHydrationWarning><span className="text-[#9a8870]">Name:</span> {name}</div>
             <div><span className="text-[#9a8870]">Theme:</span> {themeData.label}</div>
             <div><span className="text-[#9a8870]">Length:</span> {duration} days · ~5 min/day</div>
             <div><span className="text-[#9a8870]">Crew:</span> You + {inviteEmails.filter(e => e.trim()).length} friend{inviteEmails.filter(e => e.trim()).length !== 1 ? 's' : ''}</div>

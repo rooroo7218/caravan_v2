@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 
 export default function LoginPage() {
@@ -10,8 +10,13 @@ export default function LoginPage() {
   const [step, setStep] = useState<'phone' | 'otp'>('phone')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const supabase = createClient()
   const router = useRouter()
+
+  if (!isSupabaseConfigured()) {
+    return <SetupPrompt />
+  }
+
+  const supabase = createClient()
 
   async function handleGoogleSignIn() {
     setLoading(true)
@@ -151,6 +156,33 @@ export default function LoginPage() {
         By continuing, you agree to our Terms of Service and Privacy Policy.
         No spam, ever.
       </p>
+    </div>
+  )
+}
+
+function SetupPrompt() {
+  return (
+    <div className="min-h-screen bg-[#faf3e8] flex flex-col items-center justify-center px-6 text-center">
+      <div className="text-5xl mb-5">🏕️</div>
+      <h1 className="text-2xl font-bold text-[#2a2118] mb-2">Caravan</h1>
+      <p className="text-sm text-[#7a6e60] mb-8 max-w-xs">
+        Almost there. Connect your Supabase project to get started.
+      </p>
+      <div className="w-full max-w-sm bg-white border border-[#e0d8cc] rounded-xl p-5 text-left space-y-4">
+        <div className="text-xs font-semibold text-[#9a8870] uppercase tracking-wide">
+          Fill in .env.local
+        </div>
+        <div className="space-y-2 font-mono text-xs text-[#5a4e42] bg-[#faf3e8] rounded-lg p-3 leading-relaxed">
+          <div><span className="text-[#c8762a]">NEXT_PUBLIC_SUPABASE_URL</span>=https://xxxx.supabase.co</div>
+          <div><span className="text-[#c8762a]">NEXT_PUBLIC_SUPABASE_ANON_KEY</span>=eyJ...</div>
+          <div><span className="text-[#c8762a]">SUPABASE_SERVICE_ROLE_KEY</span>=eyJ...</div>
+          <div><span className="text-[#c8762a]">DATABASE_URL</span>=postgresql://...</div>
+          <div><span className="text-[#c8762a]">CRON_SECRET</span>=any-secret-string</div>
+        </div>
+        <p className="text-xs text-[#9a8870]">
+          Then restart the dev server — the login screen will appear automatically.
+        </p>
+      </div>
     </div>
   )
 }

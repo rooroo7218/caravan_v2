@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import { db, posts, caravanMembers } from '@/lib/db'
-import { eq, and } from 'drizzle-orm'
+import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { addMinutes } from 'date-fns'
 import { POST_EDIT_WINDOW_MINUTES } from '@/lib/constants'
 
@@ -13,46 +11,51 @@ export async function POST(request: Request) {
   const body = await request.json()
   const { caravanId, dayNumber, photoUrl, photoPath, caption, city } = body
 
-  // Verify user is a confirmed member of this caravan
-  const membership = await db.query.caravanMembers.findFirst({
-    where: and(
-      eq(caravanMembers.caravanId, caravanId),
-      eq(caravanMembers.userId, user.id),
-      eq(caravanMembers.status, 'confirmed')
-    ),
-  })
+  // Verify user is a confirmed member
+  const { data: membership } = await supabase
+    .from('caravan_members')
+    .select('id')
+    .eq('caravan_id', caravanId)
+    .eq('user_id', user.id)
+    .eq('status', 'confirmed')
+    .single()
 
   if (!membership) {
     return NextResponse.json({ error: 'Not a member of this caravan' }, { status: 403 })
   }
 
   // One post per day per user
-  const existing = await db.query.posts.findFirst({
-    where: and(
-      eq(posts.caravanId, caravanId),
-      eq(posts.userId, user.id),
-      eq(posts.dayNumber, dayNumber)
-    ),
-  })
+  const { data: existing } = await supabase
+    .from('posts')
+    .select('id')
+    .eq('caravan_id', caravanId)
+    .eq('user_id', user.id)
+    .eq('day_number', dayNumber)
+    .single()
 
   if (existing) {
     return NextResponse.json({ error: 'Already posted today' }, { status: 409 })
   }
 
+  const service = createAdminClient()
   const now = new Date()
-  const [post] = await db
-    .insert(posts)
-    .values({
-      caravanId,
-      dayNumber,
-      userId: user.id,
-      photoUrl,
-      photoPath,
+
+  const { data: post, error } = await service
+    .from('posts')
+    .insert({
+      caravan_id: caravanId,
+      day_number: dayNumber,
+      user_id: user.id,
+      photo_url: photoUrl,
+      photo_path: photoPath,
       caption: caption ?? null,
       city: city ?? null,
-      editableUntil: addMinutes(now, POST_EDIT_WINDOW_MINUTES),
+      editable_until: addMinutes(now, POST_EDIT_WINDOW_MINUTES).toISOString(),
     })
-    .returning()
+    .select()
+    .single()
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
   return NextResponse.json({ id: post.id })
 }

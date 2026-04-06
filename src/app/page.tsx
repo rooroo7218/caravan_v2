@@ -1,8 +1,7 @@
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
 
 export default async function RootPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  redirect(user ? '/home' : '/login')
+  // Middleware handles auth redirect when Supabase is configured.
+  // Fall through to login by default.
+  redirect('/login')
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { DevNav } from "@/components/DevNav";
 
 export const metadata: Metadata = {
   title: "Caravan — Stay on the same road",
@@ -27,6 +28,7 @@ export default function RootLayout({
     <html lang="en" className="h-full">
       <body className="min-h-full bg-[#faf3e8] antialiased">
         <div className="mx-auto max-w-lg min-h-screen relative">
+          <DevNav />
           {children}
         </div>
       </body>

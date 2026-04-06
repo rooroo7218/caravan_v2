@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="dgrass" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#2a7a28"/>
+      <rect x="0" y="0" width="4" height="4" fill="#227020" opacity="0.5"/>
+      <rect x="4" y="4" width="4" height="4" fill="#328a30" opacity="0.4"/>
+    </pattern>
+    <pattern id="snow" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#ddeef5"/>
+      <rect x="0" y="0" width="4" height="4" fill="#cce2ee" opacity="0.5"/>
+    </pattern>
+    <pattern id="wwater" x="0" y="0" width="16" height="8" patternUnits="userSpaceOnUse">
+      <rect width="16" height="8" fill="#1a3a6a"/>
+      <rect x="2" y="2" width="8" height="2" fill="#2a5090" opacity="0.7"/>
+      <rect x="10" y="5" width="4" height="2" fill="#2a5090" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Dark ocean -->
+  <rect width="360" height="520" fill="url(#wwater)"/>
+  <rect x="15" y="40"  width="14" height="3" fill="#3a68b0" opacity="0.5"/>
+  <rect x="310" y="90" width="12" height="3" fill="#3a68b0" opacity="0.5"/>
+  <rect x="10" y="380" width="14" height="3" fill="#3a68b0" opacity="0.5"/>
+  <rect x="320" y="440" width="10" height="3" fill="#3a68b0" opacity="0.5"/>
+
+  <!-- Land cliff shadow -->
+  <path d="M60,510 L300,510 L345,475 L355,400 L345,310 L355,220 L340,130 L310,65 L265,35 L200,28 L140,35 L95,65 L60,115 L35,195 L25,285 L40,370 L25,450 L45,490 Z" fill="#4a3010" transform="translate(6,8)"/>
+
+  <!-- Land base — dark forest green -->
+  <path d="M60,510 L300,510 L345,475 L355,400 L345,310 L355,220 L340,130 L310,65 L265,35 L200,28 L140,35 L95,65 L60,115 L35,195 L25,285 L40,370 L25,450 L45,490 Z" fill="url(#dgrass)"/>
+  <path d="M60,510 L300,510 L345,475 L355,400 L345,310 L355,220 L340,130 L310,65 L265,35 L200,28 L140,35 L95,65 L60,115 L35,195 L25,285 L40,370 L25,450 L45,490 Z" fill="none" stroke="#3a9030" stroke-width="3"/>
+
+  <!-- Snow cap on top portion -->
+  <path d="M140,35 L200,28 L265,35 L310,65 L340,130 L355,220 L340,130 L310,65 L265,35 L200,28 L140,35 L95,65 L60,115 L60,115 L95,65 Z" fill="url(#snow)" opacity="0.7"/>
+
+  <!-- Mountain range across the top -->
+  <!-- Mountain 1 -->
+  <polygon points="100,115 120,65 140,115" fill="#5a7a90"/>
+  <polygon points="108,115 120,70 132,115" fill="#6a8aa0"/>
+  <polygon points="114,82 120,65 126,82" fill="#ddeef5"/>
+  <!-- Mountain 2 -->
+  <polygon points="140,110 165,50 190,110" fill="#4a6a80"/>
+  <polygon points="150,110 165,55 180,110" fill="#5a7a90"/>
+  <polygon points="158,70 165,50 172,70" fill="#eef5f8"/>
+  <!-- Mountain 3 -->
+  <polygon points="185,108 210,48 235,108" fill="#5a7a90"/>
+  <polygon points="195,108 210,52 225,108" fill="#6a8aa0"/>
+  <polygon points="203,68 210,48 217,68" fill="#ddeef5"/>
+  <!-- Mountain 4 -->
+  <polygon points="228,112 250,58 272,112" fill="#4a6a80"/>
+  <polygon points="238,112 250,62 262,112" fill="#5a7a90"/>
+  <polygon points="244,75 250,58 256,75" fill="#eef5f8"/>
+
+  <!-- Path — dirt trail -->
+  <path d="M180,498 C170,460 155,430 160,390 C165,350 185,330 180,290 C175,250 155,230 160,190 C165,150 180,130 185,95" fill="none" stroke="#8a6a40" stroke-width="14" stroke-linecap="square"/>
+  <path d="M180,498 C170,460 155,430 160,390 C165,350 185,330 180,290 C175,250 155,230 160,190 C165,150 180,130 185,95" fill="none" stroke="#a07848" stroke-width="10" stroke-linecap="square"/>
+
+  <!-- Dense pine forest - left wall -->
+  <!-- Pine tree macro -->
+  <g id="pine">
+    <rect x="5" y="18" width="4" height="8" fill="#6b4a20"/>
+    <rect x="2" y="13" width="10" height="6" fill="#1a5a18"/>
+    <rect x="3" y="8"  width="8"  height="6" fill="#226028"/>
+    <rect x="4" y="4"  width="6"  height="5" fill="#2a7030"/>
+    <rect x="5" y="0"  width="4"  height="5" fill="#328038"/>
+  </g>
+  <!-- Left forest -->
+  <use href="#pine" transform="translate(30,180)"/>
+  <use href="#pine" transform="translate(48,195)"/>
+  <use href="#pine" transform="translate(35,215)"/>
+  <use href="#pine" transform="translate(52,225)"/>
+  <use href="#pine" transform="translate(30,240)"/>
+  <use href="#pine" transform="translate(50,255)"/>
+  <use href="#pine" transform="translate(32,275)"/>
+  <use href="#pine" transform="translate(54,285)"/>
+  <use href="#pine" transform="translate(30,310)"/>
+  <use href="#pine" transform="translate(48,325)"/>
+  <use href="#pine" transform="translate(33,345)"/>
+  <use href="#pine" transform="translate(52,360)"/>
+  <use href="#pine" transform="translate(30,385)"/>
+  <use href="#pine" transform="translate(50,400)"/>
+  <use href="#pine" transform="translate(35,425)"/>
+
+  <!-- Right forest -->
+  <use href="#pine" transform="translate(295,155)"/>
+  <use href="#pine" transform="translate(315,168)"/>
+  <use href="#pine" transform="translate(298,190)"/>
+  <use href="#pine" transform="translate(316,205)"/>
+  <use href="#pine" transform="translate(296,228)"/>
+  <use href="#pine" transform="translate(314,242)"/>
+  <use href="#pine" transform="translate(297,265)"/>
+  <use href="#pine" transform="translate(316,280)"/>
+  <use href="#pine" transform="translate(295,305)"/>
+  <use href="#pine" transform="translate(314,320)"/>
+  <use href="#pine" transform="translate(297,345)"/>
+  <use href="#pine" transform="translate(315,360)"/>
+  <use href="#pine" transform="translate(296,385)"/>
+  <use href="#pine" transform="translate(314,400)"/>
+
+  <!-- Middle scattered pines -->
+  <use href="#pine" transform="translate(90,200)"/>
+  <use href="#pine" transform="translate(245,220)"/>
+  <use href="#pine" transform="translate(80,360)"/>
+  <use href="#pine" transform="translate(255,370)"/>
+  <use href="#pine" transform="translate(100,440)"/>
+  <use href="#pine" transform="translate(240,440)"/>
+
+  <!-- Stumps -->
+  <rect x="118" y="282" width="14" height="8"  fill="#7a5030" rx="1"/>
+  <rect x="120" y="278" width="10" height="6"  fill="#9a7050" rx="1"/>
+  <rect x="255" y="320" width="14" height="8"  fill="#7a5030" rx="1"/>
+  <rect x="257" y="316" width="10" height="6"  fill="#9a7050" rx="1"/>
+
+  <!-- River flowing down -->
+  <path d="M195,160 C210,185 205,210 195,235 C185,260 195,280 200,310 C205,340 195,360 185,390 C175,420 180,450 185,480" fill="none" stroke="#2a6090" stroke-width="8" stroke-linecap="round"/>
+  <path d="M195,160 C210,185 205,210 195,235 C185,260 195,280 200,310 C205,340 195,360 185,390 C175,420 180,450 185,480" fill="none" stroke="#3a78b0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Lake -->
+  <ellipse cx="230" cy="420" rx="35" ry="22" fill="#1a4a80"/>
+  <ellipse cx="228" cy="418" rx="30" ry="18" fill="#2a5a90"/>
+  <rect x="215" y="413" width="18" height="3" fill="#5090c0" opacity="0.7"/>
+  <ellipse cx="245" cy="430" rx="7" ry="5" fill="#1a5a18"/>
+
+  <!-- Rock clusters -->
+  <rect x="110" y="350" width="18" height="10" fill="#808070" rx="2"/>
+  <rect x="112" y="345" width="14" height="7"  fill="#989888" rx="1"/>
+  <rect x="108" y="354" width="8"  height="5"  fill="#707060" rx="1"/>
+  <rect x="245" y="290" width="16" height="9"  fill="#808070" rx="2"/>
+  <rect x="247" y="285" width="12" height="7"  fill="#989888" rx="1"/>
+  <rect x="130" y="450" width="14" height="8"  fill="#808070" rx="2"/>
+  <rect x="132" y="446" width="10" height="6"  fill="#989888" rx="1"/>
+
+  <!-- Cabin -->
+  <rect x="78" y="128" width="30" height="22" fill="#c8a070"/>
+  <rect x="74" y="118" width="38" height="12" fill="#8a5030"/>
+  <rect x="78" y="122" width="30" height="8"  fill="#7a4020"/>
+  <rect x="86" y="136" width="8"  height="14" fill="#6a4020"/>
+  <rect x="78" y="130" width="8"  height="8"  fill="#60b0c0"/>
+  <rect x="92" y="130" width="8"  height="8"  fill="#60b0c0"/>
+  <rect x="95" y="112" width="5"  height="9"  fill="#7a4020"/>
+
+  <!-- Title -->
+  <rect x="100" y="14" width="160" height="16" fill="#0a3010" opacity="0.85" rx="2"/>
+  <text x="180" y="26" text-anchor="middle" font-size="9" fill="#c0e8b0" font-weight="bold" letter-spacing="1" font-family="monospace">INTO THE WILD</text>
+</svg>

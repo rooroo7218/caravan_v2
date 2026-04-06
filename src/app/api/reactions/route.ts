@@ -1,10 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import { db, reactions } from '@/lib/db'
-import { eq, and } from 'drizzle-orm'
-import type { reactionTypeEnum } from '@/lib/db/schema'
-
-type ReactionType = typeof reactionTypeEnum.enumValues[number]
+import { createClient, createAdminClient } from '@/lib/supabase/server'
 
 export async function POST(request: Request) {
   const supabase = await createClient()
@@ -13,11 +8,14 @@ export async function POST(request: Request) {
 
   const { postId, type } = await request.json()
 
-  const [reaction] = await db
-    .insert(reactions)
-    .values({ postId, userId: user.id, type: type as ReactionType })
-    .onConflictDoNothing()
-    .returning()
+  const service = createAdminClient()
+  const { data: reaction, error: insertErr } = await service
+    .from('reactions')
+    .insert({ post_id: postId, user_id: user.id, type })
+    .select()
+    .single()
 
-  return NextResponse.json({ id: reaction?.id })
+  if (insertErr) return NextResponse.json({ error: insertErr.message }, { status: 500 })
+
+  return NextResponse.json({ id: reaction.id })
 }

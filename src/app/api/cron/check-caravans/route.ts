@@ -1,50 +1,44 @@
 import { NextResponse } from 'next/server'
-import { db, caravans, caravanMembers } from '@/lib/db'
-import { eq, and, lte } from 'drizzle-orm'
+import { createAdminClient } from '@/lib/supabase/server'
 
 // Vercel cron — runs hourly
-// 1. Activates pending caravans where all members confirmed + start date reached
-// 2. Triggers archive generation for completed caravans
-
 export async function GET(request: Request) {
   if (request.headers.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const now = new Date()
+  const now = new Date().toISOString()
+  const service = createAdminClient()
 
   // Activate pending caravans whose start date has arrived
-  const pendingCaravans = await db.query.caravans.findMany({
-    where: and(
-      eq(caravans.status, 'pending'),
-      lte(caravans.startsAt, now)
-    ),
-  })
+  const { data: pendingCaravans } = await service
+    .from('caravans')
+    .select('id')
+    .eq('status', 'pending')
+    .lte('starts_at', now)
 
-  for (const caravan of pendingCaravans) {
-    // Check all members confirmed
-    const members = await db.query.caravanMembers.findMany({
-      where: eq(caravanMembers.caravanId, caravan.id),
-    })
-    const allConfirmed = members.every(m => m.status === 'confirmed')
+  let activated = 0
+  for (const caravan of (pendingCaravans ?? [])) {
+    const { data: members } = await service
+      .from('caravan_members')
+      .select('status')
+      .eq('caravan_id', caravan.id)
 
-    if (allConfirmed && members.length >= 2) {
-      await db
-        .update(caravans)
-        .set({ status: 'active' })
-        .where(eq(caravans.id, caravan.id))
+    const allConfirmed = (members ?? []).every((m: { status: string }) => m.status === 'confirmed')
+    if (allConfirmed && (members?.length ?? 0) >= 2) {
+      await service.from('caravans').update({ status: 'active' }).eq('id', caravan.id)
+      activated++
     }
   }
 
-  // Trigger archive generation for active caravans past their end date
-  const completableCaravans = await db.query.caravans.findMany({
-    where: and(
-      eq(caravans.status, 'active'),
-      lte(caravans.endsAt, now)
-    ),
-  })
+  // Trigger archive generation for active caravans past end date
+  const { data: completableCaravans } = await service
+    .from('caravans')
+    .select('id')
+    .eq('status', 'active')
+    .lte('ends_at', now)
 
-  for (const caravan of completableCaravans) {
+  for (const caravan of (completableCaravans ?? [])) {
     await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/archive/generate`, {
       method: 'POST',
       headers: {
@@ -56,7 +50,7 @@ export async function GET(request: Request) {
   }
 
   return NextResponse.json({
-    activated: pendingCaravans.length,
-    archived: completableCaravans.length,
+    activated,
+    archived: completableCaravans?.length ?? 0,
   })
 }

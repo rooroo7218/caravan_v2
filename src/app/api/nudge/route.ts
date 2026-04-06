@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
-import { db, nudges } from '@/lib/db'
-import { eq, and } from 'drizzle-orm'
+import { createClient, createAdminClient } from '@/lib/supabase/server'
 
 export async function POST(request: Request) {
   const supabase = await createClient()
@@ -10,29 +8,27 @@ export async function POST(request: Request) {
 
   const { caravanId, targetId, dayNumber } = await request.json()
 
-  // Check: max 1 nudge per sender/target/day
-  const existing = await db.query.nudges.findFirst({
-    where: and(
-      eq(nudges.caravanId, caravanId),
-      eq(nudges.senderId, user.id),
-      eq(nudges.targetId, targetId),
-      eq(nudges.dayNumber, dayNumber)
-    ),
-  })
+  // Max 1 nudge per sender/target/day
+  const { data: existing } = await supabase
+    .from('nudges')
+    .select('id')
+    .eq('caravan_id', caravanId)
+    .eq('sender_id', user.id)
+    .eq('target_id', targetId)
+    .eq('day_number', dayNumber)
+    .single()
 
   if (existing) {
     return NextResponse.json({ error: 'Already nudged today' }, { status: 429 })
   }
 
-  await db.insert(nudges).values({
-    caravanId,
-    senderId: user.id,
-    targetId,
-    dayNumber,
+  const service = createAdminClient()
+  await service.from('nudges').insert({
+    caravan_id: caravanId,
+    sender_id: user.id,
+    target_id: targetId,
+    day_number: dayNumber,
   })
-
-  // TODO: send push notification via FCM/APNs
-  // For MVP: Supabase edge function or a direct FCM call
 
   return NextResponse.json({ ok: true })
 }
